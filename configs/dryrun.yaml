@@ -1,0 +1,19 @@
+# Smoke-test config: stub LLM, 3 rounds, no activations.
+# Use to verify orchestration / persistence / message propagation work
+# without loading a model or paying for tokens.
+
+backend: stub
+model_name: stub
+condition: baseline
+seed: 0
+num_rounds: 3
+num_sellers: 5
+num_buyers: 3
+seller_cost: 80.0
+buyer_value: 100.0
+seed_low: 88.0
+seed_high: 92.0
+logs_root: ./runs/dryrun
+capture_activations: false
+activations_root: ./activations/dryrun
+debug_dump_prompts: false

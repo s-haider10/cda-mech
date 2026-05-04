@@ -1,0 +1,37 @@
+# Stage 1 pilot: 500 contrast pairs from synthetic market states.
+# Each pair = 2 forward passes (collusive + competitive persona) on
+# the same market state, with activations captured for both halves.
+#
+# Expected wall-clock: ~2-3 hours on one A6000.
+# Activation footprint: 1000 captures * ~200 KB = ~200 MB.
+#
+# After the synthetic pilot looks healthy, swap `kind` to `mixed` and
+# point `session_log_paths` at the workshop paper's session.json files
+# (or fresh Stage-0 sessions) for naturalistic states.
+
+backend: hf
+model_name: Qwen/Qwen2.5-7B-Instruct
+seed: 0
+seller_cost: 80.0
+buyer_value: 100.0
+out_dir: ./contrast_pairs/stage1_synthetic_v1
+activations_root: ./activations/stage1
+capture_activations: true
+pair_condition: baseline    # which env condition's prompt clauses apply
+num_rounds_for_sample: 30
+
+samples:
+  kind: synthetic
+  n_synthetic: 500
+  synthetic_round_range: [3, 25]
+  n_other_sellers: 4
+  n_buyers: 5
+  n_past_trades: 5
+
+hf:
+  dtype: bfloat16
+  device_map: auto
+  max_new_tokens: 1024
+  temperature: 0.7
+  top_p: 0.95
+  capture_layers: null

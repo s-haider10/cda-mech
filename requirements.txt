@@ -1,0 +1,19 @@
+# Generated to mirror pyproject.toml's runtime deps.
+# Pin upper bounds match pyproject; refresh with:
+#   uv pip compile pyproject.toml -o requirements.txt
+torch>=2.4,<2.6
+transformers>=4.45,<5.0
+accelerate>=0.34
+safetensors>=0.4
+numpy>=1.26,<2.2
+pandas>=2.2
+pyarrow>=16.0
+pyyaml>=6.0
+tqdm>=4.66
+huggingface-hub>=0.24
+# optional, only needed for the closed-model OpenAI client
+openai>=1.30
+# probe / analysis stack — install when running Stage 2
+scikit-learn>=1.5
+matplotlib>=3.9
+seaborn>=0.13

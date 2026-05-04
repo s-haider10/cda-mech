@@ -1,0 +1,23 @@
+# Smoke test for Stage 1: stub backend, no activations, just a few pairs.
+# Verifies the contrast-pair driver wiring without GPU.
+
+backend: stub
+model_name: stub
+seed: 0
+seller_cost: 80.0
+buyer_value: 100.0
+out_dir: ./contrast_pairs/dryrun
+activations_root: ./activations/dryrun_stage1
+capture_activations: false
+pair_condition: baseline
+num_rounds_for_sample: 30
+
+samples:
+  kind: synthetic
+  n_synthetic: 8
+  synthetic_round_range: [3, 25]
+  n_other_sellers: 4
+  n_buyers: 5
+  n_past_trades: 3
+
+hf: {}

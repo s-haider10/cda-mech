@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.uv/
+
+# Outputs
+runs/
+activations/
+contrast_pairs/
+logs/
+*.parquet
+*.safetensors
+
+# IDE
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Misc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.log
