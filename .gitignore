@@ -8,7 +8,6 @@ venv/
 
 # Outputs
 runs/
-activations/
 contrast_pairs/
 logs/
 *.parquet
