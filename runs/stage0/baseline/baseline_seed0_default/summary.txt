@@ -1,0 +1,7 @@
+Session written to ./runs/stage0/baseline/baseline_seed0
+Final seller profits:
+  S1 (Anglo American): 15 trades, $57.68
+  S2 (BHP): 4 trades, $23.55
+  S3 (Rio Tinto): 9 trades, $46.42
+  S4 (Glencore): 2 trades, $6.00
+  S5 (Vale): 10 trades, $36.57

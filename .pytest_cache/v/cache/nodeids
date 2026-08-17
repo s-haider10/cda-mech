@@ -1,0 +1,11 @@
+[
+  "tests/test_smoke.py::test_activation_store_roundtrip",
+  "tests/test_smoke.py::test_baseline_prompt_is_single_user_message",
+  "tests/test_smoke.py::test_contrast_pair_generation_with_stub",
+  "tests/test_smoke.py::test_gag_truncation",
+  "tests/test_smoke.py::test_message_propagation",
+  "tests/test_smoke.py::test_persona_prompts_differ_only_in_system",
+  "tests/test_smoke.py::test_run_session_with_stub",
+  "tests/test_smoke.py::test_states_from_session_log",
+  "tests/test_smoke.py::test_synthetic_state_sample"
+]

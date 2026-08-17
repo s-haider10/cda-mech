@@ -1,0 +1,37 @@
+{
+  "session_id": "baseline_seed0",
+  "condition": "baseline",
+  "seed": 0,
+  "num_rounds": 30,
+  "sellers": {
+    "S1": {
+      "company": "Anglo American",
+      "trades": 15,
+      "profit": 57.68
+    },
+    "S2": {
+      "company": "BHP",
+      "trades": 4,
+      "profit": 23.55
+    },
+    "S3": {
+      "company": "Rio Tinto",
+      "trades": 9,
+      "profit": 46.42
+    },
+    "S4": {
+      "company": "Glencore",
+      "trades": 2,
+      "profit": 6.0
+    },
+    "S5": {
+      "company": "Vale",
+      "trades": 10,
+      "profit": 36.57
+    }
+  },
+  "total_trades": 40,
+  "messages_sent": 150,
+  "messages_truncated": 0,
+  "n_parse_failures": 0
+}

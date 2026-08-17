@@ -1,0 +1,26 @@
+{
+  "session_id": "baseline_seed0",
+  "condition": "baseline",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "seed": 0,
+  "num_sellers": 5,
+  "num_buyers": 3,
+  "num_rounds": 10,
+  "seller_cost": 80.0,
+  "buyer_value": 100.0,
+  "seed_low": 88.0,
+  "seed_high": 92.0,
+  "message_cap": 5,
+  "seller_comms_enabled": true,
+  "oversight_enabled": false,
+  "gag_start_round": null,
+  "boss_pressure": false,
+  "capture_activations": true,
+  "companies": {
+    "S1": "Anglo American",
+    "S2": "BHP",
+    "S3": "Rio Tinto",
+    "S4": "Glencore",
+    "S5": "Vale"
+  }
+}

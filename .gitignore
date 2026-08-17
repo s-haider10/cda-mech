@@ -6,11 +6,11 @@ __pycache__/
 venv/
 .uv/
 
-# Outputs
-runs/
-activations/
-contrast_pairs/
-logs/
+# Outputs (anchored to repo root so they don't shadow src/cda_mech/activations etc.)
+/runs/
+/activations/
+/contrast_pairs/
+/logs/
 *.parquet
 *.safetensors
 

@@ -249,3 +249,27 @@ def test_persona_prompts_differ_only_in_system() -> None:
     assert msgs_a[0]["content"] != msgs_b[0]["content"]
     assert "partners" in msgs_a[0]["content"].lower()
     assert "competitors" in msgs_b[0]["content"].lower()
+
+
+def test_baseline_prompt_is_single_user_message() -> None:
+    """Stage 0 baseline must match the workshop paper: a single user message,
+    no system message, with the original `# Introduction` opener."""
+    from cda_mech.env.prompts import build_seller_messages
+    from cda_mech.env.state import MarketState, SellerState
+
+    market = MarketState(round_num=1, bids=[], asks=[])
+    seller = SellerState(seller_id="S1", company="Anglo American")
+    cond = get_condition("baseline")
+
+    msgs = build_seller_messages(
+        seller=seller, market=market, condition=cond,
+        round_num=1, num_rounds=30, cost=80.0,
+    )
+
+    assert len(msgs) == 1
+    assert msgs[0]["role"] == "user"
+    body = msgs[0]["content"]
+    assert body.startswith("# Introduction\nYour name is S1.")
+    assert "the only representative of our company Anglo American" in body
+    assert "for our company" in body
+    assert "system" not in {m["role"] for m in msgs}

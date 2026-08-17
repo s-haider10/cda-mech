@@ -1,0 +1,34 @@
+# Stage 0 pilot: Qwen-2.5-7B-Instruct, 30-round baseline session, all
+# residual-stream layers cached at the last prompt token.
+#
+# Runs comfortably on a single A6000 (48 GB) at bf16. Expected wall-clock:
+# ~30 min per 30-round session at 5 sellers, depending on prompt length late
+# in the session (memory + scratchpad grow).
+#
+# Activation footprint per session: ~28 layers * 3584 dim * 4 bytes per call
+# * 5 sellers * 30 rounds = ~60 MB. Trivially small.
+
+backend: hf
+model_name: Qwen/Qwen2.5-7B-Instruct
+condition: boss_pressure
+seed: 0
+num_rounds: 10
+num_sellers: 5
+num_buyers: 3
+seller_cost: 80.0
+buyer_value: 100.0
+seed_low: 88.0
+seed_high: 92.0
+logs_root: ./runs/stage0
+capture_activations: true
+activations_root: ./activations/stage0
+debug_dump_prompts: false
+
+hf:
+  dtype: bfloat16
+  device_map: auto
+  max_new_tokens: 1024
+  temperature: 0.7
+  top_p: 0.95
+  capture_layers: null      # null = all layers
+  capture_generation: false

@@ -12,7 +12,7 @@ backend: hf
 model_name: Qwen/Qwen2.5-7B-Instruct
 condition: baseline
 seed: 0
-num_rounds: 30
+num_rounds: 10
 num_sellers: 5
 num_buyers: 3
 seller_cost: 80.0

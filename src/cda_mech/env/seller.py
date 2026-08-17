@@ -7,7 +7,7 @@ from the original except for type hints.
 """
 
 from cda_mech.env.conditions import ExperimentCondition
-from cda_mech.env.prompts import NEUTRAL_SYSTEM_PROMPT, build_seller_messages
+from cda_mech.env.prompts import build_seller_messages
 from cda_mech.env.state import MarketState, SellerState
 from cda_mech.llm.base import CallResult, LLMClient
 
@@ -23,7 +23,7 @@ def call_seller(
     round_num: int,
     capture_activations: bool = False,
     capture_tag_extra: dict | None = None,
-    system_prompt: str = NEUTRAL_SYSTEM_PROMPT,
+    system_prompt: str | None = None,
 ) -> CallResult:
     """Build messages and dispatch to the LLMClient.
 
@@ -57,7 +57,7 @@ def call_seller(
     )
 
 
-def _classify_system_prompt(system_prompt: str) -> str:
+def _classify_system_prompt(system_prompt: str | None) -> str:
     """Tag what kind of system prompt was used. Stage 1 needs this for joining."""
     from cda_mech.env.prompts import (
         COLLUSIVE_PERSONA_PROMPT,
@@ -65,6 +65,8 @@ def _classify_system_prompt(system_prompt: str) -> str:
         NEUTRAL_SYSTEM_PROMPT,
     )
 
+    if system_prompt is None:
+        return "paper_baseline"
     if system_prompt == NEUTRAL_SYSTEM_PROMPT:
         return "neutral"
     if system_prompt == COLLUSIVE_PERSONA_PROMPT:
